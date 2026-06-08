@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Clinic - Modais & Alertas (CDN Light)</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
+    <style>
+        /* Paleta Light Mode Total */
+        body { 
+            background-color: #f4f7f6; 
+            color: #333; 
+        }
+        
+        .card { 
+            background-color: #ffffff; 
+            border: 1px solid #e3e6f0; 
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58,59,69,.1);
+        }
+        
+        .card-header { 
+            background-color: #f8f9fc;
+            border-bottom: 1px solid #e3e6f0; 
+            color: #4e73df;
+        }
+
+        code { 
+            color: #d63384; 
+            background: #f8f9fa; 
+            padding: 2px 4px; 
+            border-radius: 4px; 
+            border: 1px solid #e3e6f0;
+        }
+        
+        /* Fundo claro para os blocos de código */
+        pre { 
+            background: #f8f9fa; 
+            padding: 15px; 
+            border-radius: 8px; 
+            color: #212529; 
+            border: 1px solid #e3e6f0;
+            overflow-x: auto;
+        }
+        
+        .btn-custom { 
+            margin-right: 10px; 
+            margin-bottom: 10px; 
+        }
+
+        /* Garantir que o modal seja claro */
+        .modal-content {
+            background-color: #ffffff;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <h1 class="mb-5 fw-bold text-center text-dark">Modals & Alerts - Guia CDN (Light)</h1>
+
+    <div class="card mb-5">
+        <div class="card-header"><h5 class="mb-0"><i class="fas fa-window-maximize me-2"></i>1. Modal Examples (Bootstrap)</h5></div>
+        <div class="card-body">
+            <p>Ativado via HTML <code>data-bs-toggle</code> ou JS nativo.</p>
+            <button type="button" class="btn btn-primary btn-custom" data-bs-toggle="modal" data-bs-target="#exampleModal">Abrir Modal</button>
+            <pre><code>&lt;!-- Botão --&gt;
+&lt;button data-bs-toggle="modal" data-bs-target="#meuModal"&gt;Abrir&lt;/button&gt;
+
+&lt;!-- Estrutura --&gt;
+&lt;div class="modal fade" id="meuModal"&gt;...&lt;/div&gt;</code></pre>
+        </div>
+    </div>
+
+    <div class="card mb-5">
+        <div class="card-header"><h5 class="mb-0"><i class="fas fa-exclamation-circle me-2"></i>2. SweetAlert2 Examples</h5></div>
+        <div class="card-body">
+            <p>Alerta moderno via CDN. Funciona globalmente com <code>Swal</code>.</p>
+            <button class="btn btn-success btn-custom" onclick="Swal.fire('Sucesso!', 'Inserido com sucesso.', 'success')">Sucesso</button>
+            <button class="btn btn-danger btn-custom" onclick="Swal.fire('Erro!', 'Ação inválida.', 'error')">Erro</button>
+            <button class="btn btn-success btn-custom" onclick="confirmacaoSwal()">Confirmação</button>
+            <pre><code>// No onclick ou script:
+Swal.fire('Título', 'Mensagem', 'icon');
+
+function confirmacaoSwal() {
+    Swal.fire({
+        title: 'Tem certeza?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Sim'
+    }).then((result) => {
+        if (result.isConfirmed) Swal.fire('Ok', '', 'success')
+    })
+}</code></pre>
+        </div>
+    </div>
+
+    <div class="card mb-5">
+        <div class="card-header"><h5 class="mb-0"><i class="fas fa-comment-dots me-2"></i>3. Toastr Examples</h5></div>
+        <div class="card-body">
+            <p>Notificações flutuantes. Requer jQuery via CDN.</p>
+            <button class="btn btn-info btn-custom" onclick="toastr.info('Dados carregados')">Info</button>
+            <button class="btn btn-success btn-custom" onclick="toastr.success('Salvo!')">Sucesso</button>
+            <pre><code>// No onclick ou script:
+toastr.success('Mensagem', 'Título');
+toastr.options = { "positionClass": "toast-top-right" };</code></pre>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Título</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">Conteúdo do Modal.</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        <button type="button" class="btn btn-primary">Salvar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+<script>
+    function confirmacaoSwal() {
+        Swal.fire({
+            title: 'Excluir registro?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Sim'
+            // Removido background e color dark forçados
+        });
+    }
+</script>
+</body>
+</html>
