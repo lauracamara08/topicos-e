@@ -18,6 +18,8 @@ from django.contrib import admin
 from django.urls import path
 from core.dashboard.views import index as dashboard_index
 from accounts.views import login_view, logout_view, register_view
+from core.unidades.views import index as unidades_index
+from core.unidades.views import form_insert as unidades_form_insert
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -25,4 +27,6 @@ urlpatterns = [
     path('accounts/login/', login_view, name='login'),
     path('accounts/logout/', logout_view, name='logout'),
     path('accounts/register/', register_view, name='register'),
+    path('unidades/list/', unidades_index, name='unidades_list'),
+    path('unidades/insert/', unidades_form_insert, name='unidades_form_insert'),
 ]
