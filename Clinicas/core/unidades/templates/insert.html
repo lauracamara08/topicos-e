@@ -8,7 +8,8 @@
                         <h5 class="mb-0"><i class="fas fa-hospital-user me-2"></i> Nova Unidade de Saúde</h5>
                     </div>
                     <div class="card-body p-4 p-md-5">
-                        <form id="formUnidade" class="needs-validation" novalidate>
+                        <form id="formUnidade" action="{% url 'unidades_form_insert' %}" method="post" >
+                            {% csrf_token %}
                             
                             <div class="row g-3 mb-4">
                                 <div class="col-12 border-bottom pb-2">
@@ -16,34 +17,42 @@
                                 </div>
                                 
                                 <div class="col-md-8">
-                                    <label class="form-label fw-semibold">Nome da Unidade / Fantasia</label>
-                                    <input type="text" class="form-control" placeholder="Ex: Clínica Central" required>
+                                    <label class="form-label fw-semibold">Nome da Unidade de Saúde</label>
+                                    <input type="text" class="form-control" placeholder="Ex: Clínica Central" name="nome" required>
                                 </div>
                                 
-                                <div class="col-md-4">
-                                    <label class="form-label fw-semibold">CNPJ</label>
-                                    <input type="text" class="form-control" id="cnpj" placeholder="00.000.000/0000-00" required>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label class="form-label fw-semibold">Tipo de Unidade</label>
-                                    <select class="form-select" required>
-                                        <option value="" selected disabled>Selecione...</option>
-                                        <option>Clínica Geral</option>
-                                        <option>Hospital</option>
-                                    </select>
-                                </div>
                             </div>
 
                             <div class="row g-3">
                                 <div class="col-12 border-bottom pb-2">
                                     <h6 class="text-primary fw-bold">2. Endereço</h6>
                                 </div>
+
+                                 <div class="col-md-8">
+                                    <label class="form-label">Endereço</label>
+                                    <input type="text" class="form-control" id="endereco" name="endereco" required>
+                                </div>
+
                                 <div class="col-md-3">
+                                    <label class="form-label">Bairro</label>
+                                    <input type="text" class="form-control" id="bairro" name="bairro" required>
+                                </div>
+
+                                <div class="col-md-8">
+                                    <label class="form-label">Cidade</label>
+                                    <input type="text" class="form-control" id="cidade" name="cidade" required>
+                                </div>
+
+                                <div class="col-md-1">
+                                    <label class="form-label">Estado</label>
+                                    <input type="text" class="form-control" id="estado" name="estado" required>
+                                </div>
+
+                                <div class="col-md-2">
                                     <label class="form-label">CEP</label>
-                                    <input type="text" class="form-control" id="cep" required>
+                                    <input type="text" class="form-control" id="cep" name="cep" required>
                                 </div>
-                                </div>
+                            </div>
 
                             <div class="d-flex justify-content-end gap-2 mt-4">
                                 <button type="button" class="btn btn-light border px-4">Cancelar</button>
